@@ -1,0 +1,21 @@
+// Schema del database. Dopo ogni modifica, esegui:
+//   npx prisma migrate dev --name nome_modifica
+// per creare/aggiornare le tabelle nel database.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Ogni riga = un messaggio ricevuto dal form di contatto del sito.
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+}
